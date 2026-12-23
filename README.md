@@ -16,6 +16,8 @@ Transcription, cutting, rendering and review all run locally.
 
 A normal run goes in that order, but each skill works alone.
 
+**See it in use:** [EXAMPLES.md](EXAMPLES.md) has real Reels made in these styles, and what to copy from each.
+
 ## What you need
 
 - A Mac with Apple Silicon (M1 or later), 16 GB of memory or more, and about 8 GB of free disk space
