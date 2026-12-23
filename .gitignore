@@ -4,6 +4,7 @@ __pycache__/
 *.pyc
 node_modules/
 engine/vision_scan
+engine/matte
 work/
 *.mp4
 *.mov

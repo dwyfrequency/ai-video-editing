@@ -1,6 +1,6 @@
 # AI video editing skills for Claude Code
 
-Seven skills that let Claude Code cut, plan, build and review talking-head videos on your own Mac.
+Nine skills that let Claude Code cut, plan, build and review talking-head videos on your own Mac.
 You talk to Claude in plain words ("cut the mistakes out of this take") and it runs the scripts here.
 Transcription, cutting, rendering and review all run locally.
 
@@ -10,6 +10,8 @@ Transcription, cutting, rendering and review all run locally.
 | `word-cut` | Removes false starts, repeated takes, fillers and dead air | "cut the mistakes out of this take" |
 | `watch-reference` | Breaks down how a reference video is edited: cuts, frames, transcript | "study how this reel is edited" |
 | `reel-storyboard` | Plans the visuals beat by beat on one page before anything is built | "storyboard this clip" |
+| `green-screen` | Cuts the speaker out and changes the background on the words: a 2x2 of pictures, Notes pages, white cards, live drawings, a comment page. No real green screen needed | "make this a 2x2 green screen reel" |
+| `talk-clip` | Turns a wide stage, podcast or screen-share clip vertical: follows the speaker with cards on the key lines, or keeps the whole picture on black with a title | "make this podcast clip vertical" |
 | `explainer-short` | Builds a 9:16 explainer: animated board, speaker cut-out, close-up zooms, captions. Two looks, light and dark | "make this an explainer short, light board" |
 | `marker-draw` | Draws handwritten notes and doodles over a finished video, in time with the words | "draw this while I talk" |
 | `video-review` | Watches a finished video against a checklist, returns timestamped fixes | "review this edit" |
@@ -58,7 +60,7 @@ Open the Terminal app and paste these one at a time. Wait for each to finish bef
    ```
 
 **Check it worked:** step 4 ends with a list of `linked:` lines and "Done". Step 5 ends with "explainer-short ready".
-Then quit Claude Code, open it again and type `/skills`. The seven names from the table above should be listed.
+Then quit Claude Code, open it again and type `/skills`. The nine names from the table above should be listed.
 
 The installer links the skills into `~/.claude/skills`. It skips any name you already use and tells you.
 
@@ -78,6 +80,8 @@ Start with a short take, one or two minutes, of one person talking to the camera
    "keep the second line", "tighten the pause at 0:20". When you are happy, say "render the full-quality version".
 4. Add visuals to the finished cut. Pick one:
    - **"Draw the key points on it while I talk."** Works on wide or vertical video.
+   - **"Make this a 2x2 green screen reel."** Best for phone selfies. Have some pictures ready, or let Claude list what it needs.
+   - **"Make this podcast clip vertical, with cards."** For wide stage, podcast and screen-share clips.
    - **"Make this an explainer short, light board."** Or "dark board". You get a vertical video. A wide (landscape) take framed from
      the chest up works best. The light board also takes a vertical phone clip.
 5. Type: **"Review the finished video."** You get a list of fixes with timestamps. Say "fix 1 and 3" to act on them.
@@ -98,14 +102,16 @@ edited" and paste a public link.
 | `SKIP <name>: you already have a skill` | You already have a skill with that name. Rename yours, then run `install.sh` again |
 | `waiting, another heavy job is running` | Normal. Jobs run one at a time, so let it queue |
 | `STOPPED` or exit code 75 | The Mac was low on memory. Close other apps and ask Claude to run it again |
-| `no face found` | The explainer needs one person, face clearly visible, for the whole take |
+| `the cut-out tool isn't built` | Run `xcode-select --install`, then `install.sh` again |
+| `no face found` | These styles need one person, face clearly visible, for the whole take |
 | Anything else | Paste the error into Claude Code and ask it to fix the setup |
 
 **Update:** `git -C ~/ai-video-editing pull`, then run `install.sh` again.
-**Remove:** delete the seven links in `~/.claude/skills`, then the `~/ai-video-editing` folder.
+**Remove:** delete the nine links in `~/.claude/skills`, then the `~/ai-video-editing` folder.
 
 ## Make it yours
 
+- **Colour of a green-screen reel or talk clip:** `accent` in its plan. Tell Claude your brand colour once.
 - **Colours of the explainer:** `accent` and `canvas` in `skills/explainer-short/config.json`, once for each look. Pick an accent dark
   enough for white text on it.
 - **Review rules:** `skills/video-review/rules.md`. Add a line each time you give the same note twice.
@@ -115,7 +121,7 @@ edited" and paste a public link.
 ## How it is laid out
 
 ```
-engine/     shared scripts: transcribe, marker (drawing), review, heavy (memory guard)
+engine/     shared scripts: transcribe, reel (green-screen and talk-clip), marker (drawing), review, heavy (memory guard)
 skills/     one folder per skill: SKILL.md is what Claude reads, scripts/ is what it runs
 install.sh  setup.sh  requirements.txt
 ```
