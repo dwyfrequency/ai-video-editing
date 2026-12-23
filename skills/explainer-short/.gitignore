@@ -1,0 +1,4 @@
+# Created by setup.sh on the machine that renders. Not part of the skill.
+# This repo does not commit lockfiles. puppeteer is pinned exactly in package.json.
+node_modules/
+package-lock.json

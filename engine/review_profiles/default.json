@@ -1,0 +1,13 @@
+{
+  "name": "default",
+  "about": "9:16 talking-head reels for Instagram, TikTok and Shorts. Copy this file to make a profile per account.",
+  "rules": ["skills/video-review/rules.md"],
+  "safe_side": 0.11, "safe_top": 0.14, "ui_bottom_soft": 0.65, "ui_bottom_hard": 0.8, "safe_right_ui": 0.15,
+  "captions_may_sit_high": false,
+  "first10_cut_gap": 2.5, "after_cut_gap": 3.0, "max_hold": 3.5, "min_changes_first10": 3,
+  "title_min_s": 5.0, "title_max_s": 7.0, "title_min_width": 0.7,
+  "music_under_voice_target": 22, "music_under_voice_min": 20, "music_under_voice_max": 32,
+  "lufs_lo": -18, "lufs_hi": -10, "loud_jump_lu": 6,
+  "tilt_deg": 1.5, "warm_cast": 12,
+  "income_figures": "check"
+}

@@ -1,0 +1,7 @@
+{
+  "canvas": { "base": "#0C0E12", "glow": "#0F3D5C", "glow_strength": 0.36 },
+  "accent": "#FF5A1F",
+  "window": { "x0": 68, "x1": 1012, "top": 1408, "radius": 36 },
+  "board": { "face_h": 192, "face_centre": [540, 1462] },
+  "closeup": { "face_h": 506, "face_below_centre": 0.10 }
+}

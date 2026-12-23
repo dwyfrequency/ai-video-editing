@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--accent:ACCENT_COLOUR}
+@font-face{font-family:P;font-weight:700;src:url(FONTS/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:500;src:url(FONTS/Poppins-Medium.ttf)}
+@font-face{font-family:PX;font-weight:800;font-style:italic;src:url(FONTS/Poppins-ExtraBoldItalic.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(FONTS/InstrumentSerif-Italic.ttf)}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+#g{position:absolute;inset:0}
+.it{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.a{position:absolute}
+.c{left:0;width:1080px;text-align:center}
+.t1{font-family:P;font-weight:700;font-size:84px;letter-spacing:-.035em;color:#fff;line-height:1;text-shadow:0 0 22px rgba(255,255,255,.32),0 4px 18px rgba(0,0,0,.6)}
+.sf{font-family:IS;font-style:italic;font-size:100px;color:#fff;line-height:1;letter-spacing:-.005em;text-shadow:0 0 22px rgba(255,255,255,.3)}
+.ul{position:absolute;height:5px;background:var(--accent);box-shadow:0 0 12px var(--accent),0 0 26px color-mix(in srgb,var(--accent) 60%,transparent);border-radius:3px}
+.lab{display:inline-block;background:var(--accent);color:#fff;font-family:PX;font-weight:800;font-style:italic;text-transform:uppercase;font-size:60px;letter-spacing:-.01em;line-height:1;padding:14px 30px 16px;border-radius:10px;box-shadow:0 0 34px color-mix(in srgb,var(--accent) 45%,transparent),0 14px 30px rgba(0,0,0,.6)}
+.card{position:absolute;height:118px;border-radius:14px;background:linear-gradient(180deg,#2a2730,#17151b);border:1px solid rgba(255,255,255,.11);box-shadow:0 22px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;display:flex;align-items:center}
+.card .bar{position:absolute;left:0;top:0;bottom:0;width:30px;background:var(--accent);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 70%,transparent)}
+.card .ic{position:absolute;left:62px;top:31px;width:56px;height:56px}
+.card .tx{position:absolute;left:150px;right:24px;font-family:P;font-weight:700;font-size:48px;letter-spacing:-.03em;color:#fff;text-shadow:0 0 16px rgba(255,255,255,.28);white-space:nowrap}
+.cap{position:absolute;left:0;width:1080px;text-align:center;transform:translateY(-50%);font-family:P;font-weight:700;font-size:72px;letter-spacing:-.035em;color:#fff;line-height:1.1;
+ text-shadow:0 0 20px rgba(255,255,255,.22),0 3px 14px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.5)}
+.cap.serif{font-family:IS;font-style:italic;font-weight:400;font-size:96px;letter-spacing:-.005em}
+.glow-w{filter:drop-shadow(0 0 10px rgba(255,255,255,.65)) drop-shadow(0 0 28px rgba(170,200,255,.45))}
+</style></head>
+<body><div id="g"></div><div id="cap" class="cap"></div>
+<script>
+const D = /*DATA*/, FPS = D.fps;
+const G = document.getElementById('g'), items = [];
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eo = p => 1 - Math.pow(1 - clamp(p), 3);
+const eio = p => { p = clamp(p); return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+function add(html, t0, t1, o = {}) {
+  const w = document.createElement('div'); w.className = 'it'; w.innerHTML = html; G.appendChild(w);
+  const it = { w, t0, t1, o }; items.push(it); return it;
+}
+const $ = (it, sel) => it.w.querySelector(sel);
+// two-voice title pieces
+const T1 = (txt, top, t0, t1) => add(`<div class="a c t1" style="top:${top}px">${txt}</div>`, t0, t1);
+function SF(txt, top, t0, t1, ulAt) {
+  const it = add(`<div class="a c" style="top:${top}px"><span class="sf" style="position:relative;display:inline-block;padding:0 6px">${txt}<span class="ul" style="left:0;bottom:-6px;width:0"></span></span></div>`, t0, t1, {
+    fn: (t, w) => { const u = w.querySelector('.ul'); u.style.width = (100 * eo((t - ulAt) / .4)) + '%'; } });
+  return it;
+}
+const LAB = (txt, top, t0, t1, o = {}) => add(`<div class="a c" style="top:${top}px"><span class="lab">${txt}</span></div>`, t0, t1, o);
+const ICON = {
+  glass: '<svg viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h28M14 50h28M17 6c0 13 22 15 22 22S17 37 17 50M39 6c0 13-22 15-22 22s22 9 22 22"/></svg>',
+  pin: '<svg viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="11" r="6"/><path d="M28 17v33M14 36c2 8 8 14 14 14s12-6 14-14M9 38l5-3 4 5M47 38l-5-3-4 5M19 24h18"/></svg>',
+  spark: '<svg viewBox="0 0 56 56" fill="#fff"><path d="M28 3l5 17 17 5-17 5-5 17-5-17-17-5 17-5z"/><circle cx="46" cy="44" r="4"/><circle cx="10" cy="46" r="3"/></svg>',
+};
+const CARD = (left, top, w, icon, txt, t0, t1, o = {}) => add(`<div class="card" style="left:${left}px;top:${top}px;width:${w}px"><div class="bar"></div><div class="ic">${ICON[icon] || ''}</div><div class="tx">${txt}</div></div>`, t0, t1, o);
+
+/*GRAPHICS*/
+
+/* ---------- captions: one word at a time, hard cuts */
+function layoutAt(t) { for (const s of D.segs) if (t >= s[0] && t < s[1]) return s[2]; return 'B'; }
+function captions(t) {
+  const c = document.getElementById('cap'); let txt = '', serif = false;
+  for (const p of D.phrases) if (t >= p[0] && t < p[1]) { txt = p[2]; serif = true; }
+  if (!serif) for (const w of D.words) if (t >= w[0] && t < w[1]) txt = w[2];
+  c.className = serif ? 'cap serif' : 'cap'; c.textContent = txt;
+  c.style.top = (layoutAt(t) === 'B' ? 1232 : 1175) + 'px';
+}
+function relayout() {}
+function render(f) {
+  const t = f / FPS;
+  for (const it of items) {
+    const on = t >= it.t0 && t < it.t1; it.w.style.display = on ? 'block' : 'none'; if (!on) continue;
+    const e = eo((t - it.t0) / (it.o.dur || .33)), en = it.o.enter || 'rise';
+    let op = 1, bl = 0, ty = 0;
+    if (en === 'rise') { op = e; bl = (1 - e) * 12; ty = (1 - e) * 40; } else if (en === 'fade') { op = e; bl = (1 - e) * 8; }
+    it.w.style.opacity = op; it.w.style.filter = bl > .05 ? `blur(${bl.toFixed(2)}px)` : 'none'; it.w.style.transform = ty ? `translateY(${ty.toFixed(1)}px)` : '';
+    if (it.o.fn) it.o.fn(t, it.w, e);
+  }
+  captions(t);
+}
+</script></body></html>

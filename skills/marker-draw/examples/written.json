@@ -1,0 +1,9 @@
+{"source": "cut.mp4", "out": "cut-written.mp4", "words": "work/cut.words.json", "boards": [
+  {"at": 0, "until": "try this instead", "items": [
+    {"type": "text", "text": "every hour", "x": 0.18, "y": 0.64, "size": 0.08, "at": "filling every hour"},
+    {"type": "scribble", "from": [0.17, 0.663], "to": [0.72, 0.663], "size": 0.03, "n": 13, "color": "red", "at": "one surprise"}]},
+  {"at": "pick three things", "until": "end", "look": "bw", "dim": 0.06, "items": [
+    {"type": "num", "n": 3, "x": 0.22, "y": 0.655, "size": 0.06, "color": "yellow", "at": "three things"},
+    {"type": "text", "text": "that matter", "x": 0.32, "y": 0.638, "size": 0.052},
+    {"type": "text", "text": "rest = empty", "x": 0.18, "y": 0.705, "size": 0.06, "at": "leave the rest"},
+    {"type": "line", "pts": [[0.17, 0.76], [0.8, 0.76]], "color": "yellow", "at": "you finish more"}]}]}

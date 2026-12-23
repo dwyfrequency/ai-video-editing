@@ -1,0 +1,9 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+engine/vision_scan
+work/
+*.mp4
+*.mov

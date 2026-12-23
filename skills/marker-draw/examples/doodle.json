@@ -1,0 +1,11 @@
+{"source": "cut.mp4", "out": "cut-doodle.mp4", "words": "work/cut.words.json", "boards": [
+  {"at": 0, "until": "try this instead", "items": [
+    {"type": "text", "text": "plan less", "x": 0.5, "y": 0.17, "size": 0.09, "align": "center", "color": "yellow", "pre": true},
+    {"type": "calendar", "x": 0.33, "y": 0.68, "size": 0.26, "at": "plan their week"},
+    {"type": "bomb", "x": 0.72, "y": 0.68, "size": 0.2, "color": "red", "at": "one surprise"},
+    {"type": "x", "x": 0.33, "y": 0.68, "size": 0.27, "color": "red", "pen": 1.4, "at": "breaks the whole"}]},
+  {"at": "pick three things", "until": "end", "look": "bw", "dim": 0.06, "items": [
+    {"type": "star", "x": 0.24, "y": 0.63, "size": 0.12, "color": "yellow", "at": "three things"},
+    {"type": "star", "x": 0.42, "y": 0.63, "size": 0.12, "color": "yellow"},
+    {"type": "star", "x": 0.6, "y": 0.63, "size": 0.12, "color": "yellow"},
+    {"type": "stick", "x": 0.77, "y": 0.68, "size": 0.24, "pose": "cheer", "mood": "happy", "at": "you finish more"}]}]}

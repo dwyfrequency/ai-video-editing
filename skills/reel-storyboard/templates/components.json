@@ -1,0 +1,15 @@
+{
+  "_about": "Starter layouts a storyboard can name. Sizes are for 1080x1920. Add your own; approved frames go in bank.jsonl.",
+  "templates": [
+    {"id": "speaker-only", "beat": "any", "layout": "Speaker and captions", "motion": "None, or one slow push", "avoid": "Adding a graphic to a line that is already strong"},
+    {"id": "hook-line", "beat": "opening", "layout": "One or two lines above the head, inside the side margins", "motion": "On screen from the first frame", "avoid": "Covering the face"},
+    {"id": "broll-run", "beat": "topic", "layout": "2-4 literal shots, full frame", "motion": "Hard cuts on the words", "avoid": "Footage that only loosely fits the line"},
+    {"id": "photo-backdrop", "beat": "topic", "layout": "Speaker cut out in the lower half, full-frame photo behind", "motion": "Photo pushes slowly; the next one cuts in on its topic", "avoid": "Busy detail behind the head or captions"},
+    {"id": "screenshot-card", "beat": "proof", "layout": "Real screenshot on a rounded card, about 88% wide, private details blurred", "motion": "Short rise and fade in, quicker out", "avoid": "Text too small to read on a phone"},
+    {"id": "split-stack", "beat": "any", "layout": "Visual on top, speaker below, captions on the seam", "motion": "Top half cuts per topic", "avoid": "The seam cutting the head"},
+    {"id": "list-build", "beat": "list", "layout": "Left-aligned items with numbers, earlier items dimmed", "motion": "Each item enters on its first word", "avoid": "Showing items before they are said"},
+    {"id": "statement-card", "beat": "payoff", "layout": "2-6 words on a plain background", "motion": "Words enter in order, hold to the end of the line", "avoid": "Two in a row"},
+    {"id": "stat-counter", "beat": "number", "layout": "The spoken number, large, above the head", "motion": "Counts up in under a second, then holds", "avoid": "Numbers nobody said"},
+    {"id": "lower-third", "beat": "guest", "layout": "Name and role, lower left", "motion": "Slides in, leaves after 3 s", "avoid": "Sitting under the app's own buttons"}
+  ]
+}
