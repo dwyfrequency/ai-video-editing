@@ -8,9 +8,9 @@ PY=$(command -v python3.11 || command -v python3.12 || command -v python3.13 || 
 [ -x .venv/bin/python ] || "$PY" -m venv .venv
 .venv/bin/pip install -q --upgrade pip
 .venv/bin/pip install -q -r requirements.txt
-# on-screen text and face reader for the reviewer (Apple Vision)
-if command -v swiftc >/dev/null; then swiftc -O engine/vision_scan.swift -o engine/vision_scan
-else echo "WARNING: no swiftc (run: xcode-select --install). The reviewer will skip on-screen text checks."; fi
+# face and on-screen text reader, and the speaker cut-out (Apple Vision)
+if command -v swiftc >/dev/null; then for t in vision_scan matte; do swiftc -O engine/$t.swift -o engine/$t; done
+else echo "WARNING: no swiftc (run: xcode-select --install). green-screen and talk-clip won't run, and the reviewer will skip on-screen text checks."; fi
 # the speech model, about 1.6 GB, once
 .venv/bin/python -c "from huggingface_hub import snapshot_download; snapshot_download('mlx-community/whisper-large-v3-turbo')" >/dev/null
 echo "Engine ready"

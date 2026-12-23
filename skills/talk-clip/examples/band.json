@@ -1,0 +1,3 @@
+{"style": "band", "source": "clip.mp4", "words": "work/clip.words.json", "out": "reel.mp4", "accent": "#FFE14D",
+ "title": ["How I'd plan a new week", "(from a live workshop)"], "crop": [0, 0.08, 1, 1],
+ "scenes": [{"at": 0, "type": "speaker"}, {"at": "so the last thing", "type": "cta", "keyword": "ONE", "for": "for the free planner"}]}

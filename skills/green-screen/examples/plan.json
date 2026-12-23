@@ -1,0 +1,11 @@
+{"style": "green", "source": "cut.mp4", "words": "work/cut.words.json", "out": "reel.mp4", "accent": "#1F5EFF",
+ "title": ["Your to-do list", "is lying to you", "(do this instead)"],
+ "scenes": [
+  {"at": 0, "type": "grid", "pics": ["pics/busy-office.jpg", "pics/famous-planner.jpg", "pics/film-scene.jpg", {"src": "pics/sticky-notes.jpg", "x": 0.8}]},
+  {"at": "you write twenty things", "type": "card", "kind": "list", "title": "Today", "head": "To do",
+   "items": [{"text": "Reply to everyone", "at": "reply"}, {"text": "Fix the website", "at": "website"}, {"text": "The one that matters", "at": "matters", "mark": "no"}]},
+  {"at": "and by five", "type": "notes", "head": ["Busy all day,", "nothing done"], "pic": "pics/tired.jpg"},
+  {"at": "pick one", "type": "notes", "head": ["Pick one.", "Do it first"],
+   "draw": [{"type": "stick", "x": 0.25, "y": 0.42, "size": 0.2}, {"type": "arrow", "from": [0.38, 0.42], "to": [0.56, 0.42], "color": "red"}, {"type": "text", "text": "DONE", "x": 0.6, "y": 0.39, "size": 0.08}]},
+  {"at": "that is the whole", "type": "speaker"},
+  {"at": "comment one", "type": "cta", "head": ["Plan tomorrow", "in two minutes"], "cover": ["One Thing", "Planner"], "keyword": "ONE"}]}

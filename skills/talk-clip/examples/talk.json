@@ -1,0 +1,8 @@
+{"style": "talk", "source": "clip.mp4", "words": "work/clip.words.json", "out": "reel.mp4", "accent": "#1F5EFF",
+ "title": ["Stop replying", "in the morning"], "title_until": "here is what happens", "bold": ["one", "first", "inbox"],
+ "scenes": [
+  {"at": 0, "type": "speaker"},
+  {"at": "here is what happens", "type": "card", "kind": "chat", "title": "Monday, 9:00", "items": ["Quick question", {"text": "Got a minute?", "at": "got a minute"}, {"text": "Sure", "me": true, "at": "you say sure"}]},
+  {"at": "so i do", "type": "split", "kind": "doc", "title": "Morning rule", "head": "Before the inbox", "items": [{"text": "Pick one task", "at": "pick one", "mark": true}, {"text": "Work on it for an hour", "at": "an hour"}]},
+  {"at": "try it", "type": "speaker"},
+  {"at": "comment", "type": "cta", "keyword": "ONE", "for": "for the planner"}]}
