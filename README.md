@@ -18,7 +18,7 @@ A normal run goes in that order, but each skill works alone.
 
 ## What you need
 
-- A Mac with Apple Silicon (M1 or later), 16 GB of memory or more, and about 5 GB of free disk space
+- A Mac with Apple Silicon (M1 or later), 16 GB of memory or more, and about 8 GB of free disk space
 - [Claude Code](https://claude.com/claude-code), installed and signed in
 
 ## Install
