@@ -1,4 +1,4 @@
-"""Explainer layout, 9:16: board (dot-grid canvas, rounded speaker window,
+"""Explainer layout, 9:16. This file is the dark look; light.py draws the light one. Dark: board (dot-grid canvas, rounded speaker window,
 head matted out above it) or full-frame close-up with eased zooms, then the overlay frames (graphics + captions) on top.
   composite.py <proj> test <frame> [<frame>...]   -> <proj>/work/test/c<frame>.jpg
   composite.py <proj> render <out.mov>            -> ProRes 422 HQ with the source audio
@@ -24,8 +24,9 @@ def seg_face(a, b):
     return np.median(pts[m, 1:3], axis=0) if m.any() else np.median(pts[:, 1:3], axis=0)
 FACES = {a: seg_face(a, b) for a, b, k in SEGS}
 FACE_H = float(np.median(pts[:, 3]))                       # landmark face height in source px
+LIGHT = PL.LOOK == "light"
 BS = PR["board"]["face_h"] / FACE_H                       # board: scale so the face is face_h px tall
-FACE_B = tuple(PR["board"]["face_centre"])
+FACE_B = tuple(PR["board"].get("face_centre", (0, 0)))
 CBASE = PR["closeup"]["face_h"] / FACE_H                  # close-up zoom 1.0: face this tall
 CMIN = OH / SH                                            # the crop must fit the source height
 
@@ -55,7 +56,10 @@ def rounded_mask():
     cv2.circle(m, (WX1 * 4 - r, WY * 4 + r), r, 255, -1, cv2.LINE_AA)
     return cv2.resize(m, (OW, OH), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
 
-BG = make_bg()
+if LIGHT:
+    from light import Light
+    LOOK = Light(PL, PR, pts, FACES, (SW, SH), HERE)
+BG = None if LIGHT else make_bg()
 WIN = rounded_mask()
 RIM = np.clip(WIN - cv2.erode(WIN, np.ones((3, 3), np.uint8)), 0, 1)            # 1-2 px light edge
 RIM *= np.clip(1 - (np.arange(OH)[:, None] - WY) / 260, 0.15, 1)                 # brightest along the top
@@ -149,6 +153,7 @@ def close_reader(rd):
         return rd.wait(timeout=5)
 
 def compose(src, n, board):
+    if LIGHT: return np.clip(LOOK.frame(src, n, os.path.join(HERE, OVDIR)) + 0.5, 0, 255).astype(np.uint8)
     a, b, k = seg_at(n / FPS)
     out = board.frame(src, n, a) if k == "B" else closeup(src, n, a, b)
     out = overlay(out, n)

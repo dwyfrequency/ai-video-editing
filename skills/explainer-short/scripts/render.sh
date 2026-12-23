@@ -11,7 +11,8 @@ FF=$($PY -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())")
 read OUT N < <($PY -c "import sys; sys.path.insert(0,'$SK/scripts'); from common import load_plan; p=load_plan('$PROJ'); print(p.OUT, p.N)")
 mkdir -p "$OUT" "$PROJ/out" "$PROJ/work/sheets" "$PROJ/work/ov"
 $PY "$SK/scripts/build_overlay.py" "$PROJ"
-rm -f "$PROJ"/work/ov/*.png "$PROJ"/work/ov-worker-*.log; W=${WORKERS:-4}; STEP=$(( (N + W - 1) / W ))
+mkdir -p "$PROJ/work/caps"; node "$SK/scripts/render_overlay.js" "$PROJ/work/overlay.html" "$PROJ/work/caps" caps
+find "$PROJ/work/ov" -name '*.png' -delete; rm -f "$PROJ"/work/ov-worker-*.log; W=${WORKERS:-4}; STEP=$(( (N + W - 1) / W ))
 declare -a pids
 for ((i = 0; i < W; i++)); do A=$((i*STEP)); B=$(( (i+1)*STEP < N ? (i+1)*STEP : N ))
   [ "$A" -ge "$B" ] && continue
