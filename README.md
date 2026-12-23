@@ -27,7 +27,7 @@ A normal run goes in that order, but each skill works alone.
 ## Install
 
 ```bash
-git clone <this repo's URL> ~/ai-video-editing
+git clone https://github.com/dwyfrequency/ai-video-editing.git ~/ai-video-editing
 ~/ai-video-editing/install.sh
 bash ~/ai-video-editing/skills/explainer-short/setup.sh   # only for explainer-short
 ```
