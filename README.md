@@ -18,32 +18,88 @@ A normal run goes in that order, but each skill works alone.
 
 ## What you need
 
-- A Mac with Apple Silicon (M1 or later), 16 GB of memory or more
-- [Claude Code](https://claude.com/claude-code)
-- [Homebrew](https://brew.sh), then: `brew install ffmpeg python@3.11 node yt-dlp`
-- Apple's command line tools: `xcode-select --install`
-- About 5 GB of free disk space
+- A Mac with Apple Silicon (M1 or later), 16 GB of memory or more, and about 5 GB of free disk space
+- [Claude Code](https://claude.com/claude-code), installed and signed in
 
 ## Install
 
-```bash
-git clone https://github.com/dwyfrequency/ai-video-editing.git ~/ai-video-editing
-~/ai-video-editing/install.sh
-bash ~/ai-video-editing/skills/explainer-short/setup.sh   # only for explainer-short
-```
+Open the Terminal app and paste these one at a time. Wait for each to finish before the next.
 
-Restart Claude Code. The installer links the skills into `~/.claude/skills` and skips any name you already use.
-To update: `git -C ~/ai-video-editing pull`. To remove a skill, delete its link in `~/.claude/skills`.
+1. Apple's command line tools. A window opens: click Install. If it says they are already installed, carry on.
+
+   ```bash
+   xcode-select --install
+   ```
+
+2. [Homebrew](https://brew.sh), if you don't have it. Follow the instructions on that page, including the "Next steps" it prints at the end.
+
+3. The programs the skills use:
+
+   ```bash
+   brew install ffmpeg python@3.11 node yt-dlp
+   ```
+
+4. Download this repo and install the skills. This also downloads a speech model of about 1.6 GB, so it can take a while.
+
+   ```bash
+   git clone https://github.com/dwyfrequency/ai-video-editing.git ~/ai-video-editing
+   ```
+
+   ```bash
+   ~/ai-video-editing/install.sh
+   ```
+
+5. Only if you want the animated explainer shorts:
+
+   ```bash
+   bash ~/ai-video-editing/skills/explainer-short/setup.sh
+   ```
+
+**Check it worked:** step 4 ends with a list of `linked:` lines and "Done". Step 5 ends with "explainer-short ready".
+Then quit Claude Code, open it again and type `/skills`. The seven names from the table above should be listed.
+
+The installer links the skills into `~/.claude/skills`. It skips any name you already use and tells you.
 
 ## Your first edit
 
-1. Put a talking-head take in a folder and open Claude Code there.
-2. Say: "cut the mistakes out of take.mp4 and show me what you removed".
-3. Watch the small preview it writes, then ask for changes in plain words.
-4. Say: "make this an explainer short", or "draw the key points while I talk".
-5. Say: "review the finished video".
+Start with a short take, one or two minutes, of one person talking to the camera.
 
-Your original files are never changed. Every skill writes new files beside them.
+1. Put the video in its own folder, for example `~/Movies/first-edit/take.mp4`.
+2. Open Claude Code in that folder. In Terminal:
+
+   ```bash
+   cd ~/Movies/first-edit && claude
+   ```
+
+3. Type: **"Cut the mistakes out of take.mp4 and show me what you removed."**
+   Claude transcribes it, writes a small preview and lists every line it cut. Watch the preview, then say what to change:
+   "keep the second line", "tighten the pause at 0:20". When you are happy, say "render the full-quality version".
+4. Add visuals to the finished cut. Pick one:
+   - **"Draw the key points on it while I talk."** Works on wide or vertical video.
+   - **"Make this an explainer short."** Needs a wide (landscape) take, framed from the chest up. You get a vertical video.
+5. Type: **"Review the finished video."** You get a list of fixes with timestamps. Say "fix 1 and 3" to act on them.
+
+Claude asks before it runs commands, unless you have changed that setting. Your original video is never changed: new files are written
+beside it, and Claude tells you where.
+
+Got a long recording instead? Start with "find the best short clips in webinar.mp4". Want to copy a style? Say "study how this video is
+edited" and paste a public link.
+
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| `brew: command not found` | Finish step 2, including the "Next steps", then open a new Terminal window |
+| `Install ffmpeg first` or `Needs Python 3.10+` | Run step 3, then `install.sh` again. It is safe to re-run |
+| Claude doesn't seem to know the skills | Quit and reopen Claude Code, then check `/skills`. You can also name one: "use word-cut on take.mp4" |
+| `SKIP <name>: you already have a skill` | You already have a skill with that name. Rename yours, then run `install.sh` again |
+| `waiting, another heavy job is running` | Normal. Jobs run one at a time, so let it queue |
+| `STOPPED` or exit code 75 | The Mac was low on memory. Close other apps and ask Claude to run it again |
+| `no face found` | The explainer needs one person, face clearly visible, for the whole take |
+| Anything else | Paste the error into Claude Code and ask it to fix the setup |
+
+**Update:** `git -C ~/ai-video-editing pull`, then run `install.sh` again.
+**Remove:** delete the seven links in `~/.claude/skills`, then the `~/ai-video-editing` folder.
 
 ## Make it yours
 
