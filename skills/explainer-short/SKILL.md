@@ -1,13 +1,14 @@
 ---
 name: explainer-short
-description: Turn one seated talking-head take into a finished 9:16 explainer short. A dark dot-grid board with animated scenes, the speaker in a rounded window with the head breaking out above it, hard cuts to close-ups with eased zooms, one-word captions and two-font titles. Outputs a ProRes master and an upload-ready MP4. Use when someone says "explainer edit", "make this an explainer short" or "animate what I'm saying".
+description: Turn one seated talking-head take into a finished 9:16 explainer short. Two looks - light (pale canvas, white app-style windows tilting in 3D, the speaker in a floating card that grows into the close-up, short phrase captions) and dark (dot-grid board, one-word captions, two-font titles, hard cuts). In both, the head breaks out above the window. Outputs a ProRes master and an upload-ready MP4. Use when someone says "explainer edit", "make this an explainer short", "light board", "dark board" or "animate what I'm saying".
 ---
 
 # Explainer short
 
-The look is fixed by `config.json` and `templates/`. Your job is the creative part: where cuts and close-ups go, and the scene for each idea.
+There are two looks, `light` and `dark`. Ask which one if the user hasn't said; suggest light for phone selfies. Each look is fixed by
+`config.json` (colours and layout) and `templates/`. Your job is the creative part: where cuts and close-ups go, and the scene for each idea.
 
-Read `reference/style-rules.md` and `reference/graphics-api.md` first. `examples/to-do-lists/` is a small worked project.
+Read `reference/style-rules.md` and `reference/graphics-api.md` first. `examples/to-do-lists-light/` and `examples/to-do-lists/` (dark) are small worked projects.
 
 `SK` = this skill's real folder (follow the link). Commands use `$SK/.venv/bin/python`.
 
@@ -19,10 +20,10 @@ stopped for memory: close some apps and run it again.
 
 ## 1. New project
 ```bash
-$SK/.venv/bin/python $SK/scripts/new_project.py "<video>" "<project>"
+$SK/.venv/bin/python $SK/scripts/new_project.py "<video>" "<project>" light      # or dark
 ```
-Writes `plan.py`, an empty `graphics.js`, `assets/` and `work/`. The input should be one seated speaker, landscape, framed from the chest up with space around them, face clearly visible.
-Say so before going on if it isn't.
+Writes `plan.py`, an empty `graphics.js`, `assets/` and `work/`. The best input is one seated speaker, landscape, framed from the chest up with space around them,
+face clearly visible. The light look also takes vertical phone clips: the card gets narrower. Say so before going on if the clip doesn't fit.
 
 ## 2. Transcribe and track the face
 ```bash
@@ -35,8 +36,11 @@ swear words on screen only.
 ## 3. Plan the edit (`plan.py`)
 - **SEGS** covers the whole clip, alternating `"B"` (board) and `"C"` (close-up). Close-ups go on punchlines and questions, 1.5-3 s
   each, 25-40% of the runtime. Cut between words. The picture changes at least every 3-4 s.
-- **PHRASES**: one or two key lines, shown in serif on a close-up instead of single words.
+- **PHRASES** (dark): one or two key lines, shown in serif on a close-up instead of single words.
 - **ZOOMS**: each close-up holds, then pushes about 15% over 0.6-1.0 s on the key word. Some open at 1.12 and ease back.
+- **MORPHS** (light): the segment starts where the card grows or shrinks. The other changes are hard cuts. Two in three is the default.
+- **CAPTIONS** (light): the words as spoken, two to four per caption, `|` between captions, `*word*` in the accent colour on the one
+  that matters. Leave it empty for automatic captions with no colour. It never changes the audio, and a line that doesn't match is reported.
 
 ## 4. Write the scenes (`graphics.js`)
 One scene per board segment, showing what is being said, timed to the words. The first scene matters most: use something the audience

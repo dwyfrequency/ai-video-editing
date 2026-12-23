@@ -10,7 +10,7 @@ Transcription, cutting, rendering and review all run locally.
 | `word-cut` | Removes false starts, repeated takes, fillers and dead air | "cut the mistakes out of this take" |
 | `watch-reference` | Breaks down how a reference video is edited: cuts, frames, transcript | "study how this reel is edited" |
 | `reel-storyboard` | Plans the visuals beat by beat on one page before anything is built | "storyboard this clip" |
-| `explainer-short` | Builds a 9:16 explainer: animated board, speaker cut-out, close-up zooms, captions | "make this an explainer short" |
+| `explainer-short` | Builds a 9:16 explainer: animated board, speaker cut-out, close-up zooms, captions. Two looks, light and dark | "make this an explainer short, light board" |
 | `marker-draw` | Draws handwritten notes and doodles over a finished video, in time with the words | "draw this while I talk" |
 | `video-review` | Watches a finished video against a checklist, returns timestamped fixes | "review this edit" |
 
@@ -76,7 +76,8 @@ Start with a short take, one or two minutes, of one person talking to the camera
    "keep the second line", "tighten the pause at 0:20". When you are happy, say "render the full-quality version".
 4. Add visuals to the finished cut. Pick one:
    - **"Draw the key points on it while I talk."** Works on wide or vertical video.
-   - **"Make this an explainer short."** Needs a wide (landscape) take, framed from the chest up. You get a vertical video.
+   - **"Make this an explainer short, light board."** Or "dark board". You get a vertical video. A wide (landscape) take framed from
+     the chest up works best. The light board also takes a vertical phone clip.
 5. Type: **"Review the finished video."** You get a list of fixes with timestamps. Say "fix 1 and 3" to act on them.
 
 Claude asks before it runs commands, unless you have changed that setting. Your original video is never changed: new files are written
@@ -103,7 +104,8 @@ edited" and paste a public link.
 
 ## Make it yours
 
-- **Colours of the explainer:** `accent` and `canvas` in `skills/explainer-short/config.json`.
+- **Colours of the explainer:** `accent` and `canvas` in `skills/explainer-short/config.json`, once for each look. Pick an accent dark
+  enough for white text on it.
 - **Review rules:** `skills/video-review/rules.md`. Add a line each time you give the same note twice.
 - **Review limits** (title length, loudness, margins): copy `engine/review_profiles/default.json` and name the copy after the account.
 - **Storyboard layouts:** `skills/reel-storyboard/templates/components.json`.
